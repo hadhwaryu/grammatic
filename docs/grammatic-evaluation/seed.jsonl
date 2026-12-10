@@ -1,0 +1,8 @@
+{"id":"seed-1","mode":"grammar","input":"She have updated the document.","reference":"She has updated the document."}
+{"id":"seed-2","mode":"grammar","input":"Let me know which time slots works for you.","reference":"Let me know which time slots work for you."}
+{"id":"seed-3","mode":"grammar","input":"The Kafka cluster has 12 brokers.","reference":"The Kafka cluster has 12 brokers."}
+{"id":"seed-4","mode":"grammar","input":"The deployment is scheduled for December 16 at 3 PM.","reference":"The deployment is scheduled for December 16 at 3 PM."}
+{"id":"seed-5","mode":"grammar","input":"We has not approved the migration.","reference":"We have not approved the migration."}
+{"id":"seed-6","mode":"concise","input":"Please let me know if you have any questions about the proposed migration plan.","reference":"Let me know if you have questions about the proposed migration plan."}
+{"id":"seed-7","mode":"professional","input":"hey can you send the report by Friday?","reference":"Could you send the report by Friday?"}
+{"id":"seed-8","mode":"natural","input":"I would like to inform you that I am unavailable on Thursday.","reference":"I'm unavailable on Thursday."}
