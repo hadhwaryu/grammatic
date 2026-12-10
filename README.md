@@ -1,6 +1,10 @@
-# TextWarden: Private Grammar Checker for macOS
+# Grammatic · TextWarden fork
 
-[![CI](https://github.com/PhilipSchmid/textwarden/actions/workflows/ci.yml/badge.svg)](https://github.com/PhilipSchmid/textwarden/actions/workflows/ci.yml)
+Grammatic is a fork of TextWarden, a macOS writing assistant that checks English with bundled Harper and supports an optional LanguageTool server. The TextWarden download and release links below point to the upstream project.
+
+[Install upstream](#install-textwarden) · [How it works](#how-it-works) · [Build from source](BUILD.md) · [Credits](#credits)
+
+[![Fork CI](https://github.com/hadhwaryu/grammatic/actions/workflows/ci.yml/badge.svg)](https://github.com/hadhwaryu/grammatic/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/PhilipSchmid/textwarden)](https://github.com/PhilipSchmid/textwarden/releases/latest)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![macOS](https://img.shields.io/badge/macOS-14%2B-brightgreen.svg)](https://github.com/PhilipSchmid/textwarden/releases/latest)
@@ -145,6 +149,22 @@ In TextWarden, open **Settings → Browser Extensions** and choose **Install Ext
 Click the toolbar feather on a page to start checking. To draft from an instruction, [open AI Compose from the pill](docs/SCREENSHOTS.md#compose-in-firefox). The extension is bundled with the Mac app. See the [extension guide](BrowserExtension/README.md) for setup and privacy details.
 
 ## How It Works
+
+```mermaid
+flowchart LR
+    Field["Text in a supported app"] --> Engine{"Selected grammar engine"}
+    Engine --> Harper["Bundled Harper"]
+    Engine --> LanguageTool["Configured LanguageTool server"]
+    Harper --> UI["Suggestions in TextWarden"]
+    LanguageTool --> UI
+
+    classDef input fill:#dbeafe,stroke:#2563eb,color:#172554
+    class Field input
+    classDef process fill:#ccfbf1,stroke:#0f766e,color:#134e4a
+    class Harper,LanguageTool process
+    classDef result fill:#f3e8ff,stroke:#7e22ce,color:#3b0764
+    class UI result
+```
 
 After you grant permission, TextWarden reads the text field you are typing in and checks it with the grammar engine selected in Settings → Grammar (Harper by default). Suggestions appear as underlines or in a small floating indicator beside the app. If you enable **Ignore selected languages**, TextWarden hides grammar suggestions in passages it confidently identifies as one of those languages.
 
